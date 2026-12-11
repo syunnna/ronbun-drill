@@ -2,9 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="論文ドリル">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <title>論文式ドリル</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -519,6 +522,10 @@ document.addEventListener("change",e=>{
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==view&&MODES.some(m=>m[0]===h))go(h)});
 go(view);
 }
+</script>
+<script>
+/* オフライン対応：https で開いたときだけ有効。ダウンロードしたファイルを直接開く場合は何もしない */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 
 </body>
