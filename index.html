@@ -2,26 +2,25 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-title" content="論文ドリル">
 <meta name="robots" content="noindex">
 <title>論文式ドリル</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: 試験勉強の相棒、落ち着いて集中できる
    IDEA 論文式の答案用紙と赤ペン採点。罫線、左余白の赤線、赤丸の評価
    PICTURE ホームは科目別の習熟バー（答案用紙の行のように並ぶ）、学習画面は大きな問題カード
    COLOUR 白地、墨 #1b1d22、赤ペン #d0342c、罫線の藍 #2b4a7e、薄い罫 #d9e2f0
-   TYPE Zen Kaku Gothic New 900（見出し）+ Noto Sans JP（本文）
+   TYPE 端末標準の日本語フォント（ヒラギノ角ゴ／游ゴシック）。外部フォントは読み込まない
    LAYOUT 上に小さな見出し、中央にカード1枚、下に固定タブ。iPad miniでは幅640pxで中央寄せ */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171b);--paper:light-dark(#ffffff,#1d2026);--ink:light-dark(#1b1d22,#eceef2);--sub:light-dark(#5a606b,#a3a9b4);--red:light-dark(#d0342c,#ff6b5e);--navy:light-dark(#2b4a7e,#8fb0e8);--rule:light-dark(#d9e2f0,#2c3340);--soft:light-dark(#f3f6fb,#22262e);--ok:light-dark(#1f7a4a,#5fd39a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:-.01em;line-height:1.2;margin:0}
+h1,h2,h3{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.2;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .wrap{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(4vw,16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px))}
@@ -36,7 +35,7 @@ button{cursor:pointer}
 .chip{flex:none;border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:500;min-height:36px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .today{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;padding:18px 18px 18px 22px;border:1px solid var(--rule);border-left:4px solid var(--red);border-radius:6px;background:var(--paper);margin-bottom:22px}
-.today b{font:900 56px/1 "Zen Kaku Gothic New",sans-serif;color:var(--red);grid-row:span 2}
+.today b{font:900 56px/1 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--red);grid-row:span 2}
 .today p{margin:0;color:var(--sub);font-size:14px}
 .today h2{font-size:19px}
 .sec{font-size:15px;font-weight:700;color:var(--navy);margin:22px 0 8px}
@@ -52,7 +51,7 @@ button{cursor:pointer}
 .legend span.l::before{background:color-mix(in srgb,var(--navy) 35%,transparent)}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .mode{border:1px solid var(--rule);background:var(--paper);border-radius:6px;padding:14px;text-align:left;min-height:88px}
-.mode b{display:block;font:700 17px "Zen Kaku Gothic New",sans-serif}
+.mode b{display:block;font:700 17px "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif}
 .mode span{font-size:13px;color:var(--sub)}
 .card{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px 18px 18px 30px;min-height:260px}
 .card::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:1.5px;background:var(--red);opacity:.7}
@@ -61,7 +60,7 @@ button{cursor:pointer}
 .tag.ai{border-color:var(--red);color:var(--red)}
 .tag.okd{border-color:var(--ok);color:var(--ok)}
 .tag.chk{border-color:var(--navy);color:var(--navy)}
-.q{font:700 clamp(19px,4.6vw,23px)/1.5 "Zen Kaku Gothic New",sans-serif;margin:0 0 6px}
+.q{font:700 clamp(19px,4.6vw,23px)/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;margin:0 0 6px}
 .ans{border-top:1px dashed var(--rule);margin-top:16px;padding-top:14px;white-space:pre-wrap}
 .blank{display:inline;border:0;border-bottom:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,transparent);color:transparent;padding:0 .4em;border-radius:2px 2px 0 0;font:inherit;line-height:inherit;min-width:3em}
 .blank.open{color:var(--red);background:none;font-weight:700}
@@ -76,7 +75,7 @@ button{cursor:pointer}
 .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--rule)}
 .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .grade button{border:1.5px solid var(--rule);background:var(--paper);border-radius:6px;padding:8px 0;min-height:58px;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.2}
-.grade button b{font:900 22px "Zen Kaku Gothic New",sans-serif;color:var(--red)}
+.grade button b{font:900 22px "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;color:var(--red)}
 .grade button small{font-size:13px;color:var(--sub);font-weight:500}
 .prog{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:10px 2px 0}
 .empty{text-align:center;color:var(--sub);padding:46px 12px;border:1px dashed var(--rule);border-radius:6px}
@@ -86,7 +85,7 @@ button{cursor:pointer}
 .res{margin-top:12px;font-weight:700}
 .res.ok{color:var(--ok)}.res.ng{color:var(--red)}
 .timer{display:flex;align-items:center;gap:12px;margin:12px 0}
-.timer b{font:900 40px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums}
+.timer b{font:900 40px/1 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .timer b.over{color:var(--red)}
 textarea.memo{width:100%;min-height:220px;border:1px solid var(--rule);border-radius:6px;padding:0 12px;font-size:16px;line-height:32px;background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-attachment:local}
 ol.outline{margin:6px 0 0;padding-left:1.4em}
